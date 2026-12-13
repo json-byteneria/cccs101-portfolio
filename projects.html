@@ -51,7 +51,7 @@
                     >
                     <figcaption>Tiered water tariff billing flowchart for Nabua Municipal Water District.</figcaption>
                 </figure>
-                <p><strong>What I did:</strong> I broke down the Nabua Municipal Water District billing rules into six sub-tasks, defined the input and output variables, and modeled an ISO flowchart covering all four consumption brackets and the senior citizen discount.</p>
+                <p><strong>What I did:</strong> Based on the CCCS 101 Problem Set 1 billing specification modeled after local water-district rate tiers and the 5% senior citizen discount policy, I broke down the Nabua Municipal Water District rules into six sub-tasks, defined the input and output variables, and modeled an ISO flowchart covering all four consumption brackets.</p>
                 <p><strong>What I learned:</strong> Checking the lowest threshold (&lt;= 10) before higher brackets prevents overlapping conditions, and applying the 5% discount before adding the flat PHP 35.00 surcharge keeps the environmental fee fixed.</p>
             </article>
 
@@ -95,7 +95,7 @@ BEGIN
     SET average_water_level &lt;- total_water_level / 12
     DISPLAY peak_water_level, average_water_level, critical_hours
 END</code></pre>
-                <p><strong>What I did:</strong> I wrote a 12-hour monitoring loop algorithm that accumulates river sensor readings, tracks peak water level and critical-status hours, computes hourly rise rates, and triggers alert levels for downstream barangays.</p>
+                <p><strong>What I did:</strong> Following the CCCS 101 Problem Set 3 flood-monitoring scenario—which adapts PAGASA-style river gauge alert stages (Normal, Alert, Pre-Evacuation, and Critical) into meter thresholds—I wrote a 12-hour monitoring loop algorithm that accumulates river sensor readings, tracks peak water level and critical-status hours, computes hourly rise rates, and triggers alert levels for downstream barangays.</p>
                 <p><strong>What I learned:</strong> Guarding the rise-rate calculation with <code>t &gt; 1</code> stops hour 1 from subtracting an uninitialized previous reading, and updating <code>previous_level</code> at the end of every cycle keeps each hourly change accurate.</p>
             </article>
 
