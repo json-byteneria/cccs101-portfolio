@@ -30,8 +30,181 @@
 <main id="main-content" class="container">
     <section class="hero-section" aria-labelledby="projects-heading">
         <p class="hero-kicker">BSCS-1A · Artifact Gallery</p>
-        <h1 id="projects-heading">Projects</h1>
-        <p class="subtitle">Curated artifacts from Computational Thinking, Systems &amp; CLI, and Networking &amp; Security — coming next.</p>
+        <h1 id="projects-heading">Projects &amp; Artifacts</h1>
+        <p class="subtitle">
+            Selected coursework and technical artifacts from CCCS 101 across computational thinking, hardware and CLI systems, and networking and security.
+        </p>
+    </section>
+
+    <section id="computational-thinking" class="project-group" aria-labelledby="ct-heading">
+        <h2 id="ct-heading">Computational Thinking</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>Municipal Smart Water Tariff Billing Flowchart</h3>
+                <p class="artifact-meta">Computational Thinking Portfolio — Problem Set 1 | ISO Flowchart | Skills: decomposition, tiered selection</p>
+                <figure>
+                    <img
+                        src="assets/images/water-billing-flowchart.png"
+                        alt="ISO flowchart starting with base fee and surcharge setup, reading consumption_m3 and is_senior, branching across four consumption tiers up to over 35 cubic meters, applying a 5 percent senior discount when true, adding the PHP 35 surcharge, and displaying the final water bill"
+                        width="960"
+                        height="1060"
+                    >
+                    <figcaption>Tiered water tariff billing flowchart for Nabua Municipal Water District.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I broke down the Nabua Municipal Water District billing rules into six sub-tasks, defined the input and output variables, and modeled an ISO flowchart covering all four consumption brackets and the senior citizen discount.</p>
+                <p><strong>What I learned:</strong> Checking the lowest threshold (&lt;= 10) before higher brackets prevents overlapping conditions, and applying the 5% discount before adding the flat PHP 35.00 surcharge keeps the environmental fee fixed.</p>
+            </article>
+
+            <article class="card">
+                <h3>Bicol River Telemetered Flood Alert Algorithm</h3>
+                <p class="artifact-meta">Computational Thinking Portfolio — Problem Set 3 | Standard Pseudocode | Skills: iteration, accumulator, threshold branching</p>
+                <pre><code>ALGORITHM BicolRiverFloodMonitorAndAlertSystem
+BEGIN
+    SET total_water_level &lt;- 0.00
+    SET peak_water_level &lt;- 0.00
+    SET critical_hours &lt;- 0
+    SET previous_level &lt;- 0.00
+
+    FOR t &lt;- 1 TO 12 DO
+        INPUT water_level
+        SET total_water_level &lt;- total_water_level + water_level
+
+        IF water_level &gt; peak_water_level THEN
+            SET peak_water_level &lt;- water_level
+        ENDIF
+
+        IF t &gt; 1 THEN
+            SET rise_rate &lt;- water_level - previous_level
+        ENDIF
+
+        IF water_level &lt; 3.0 THEN
+            DISPLAY "STATUS: NORMAL (Green Light)"
+        ELSE IF water_level &lt; 5.0 THEN
+            DISPLAY "STATUS: ALERT (Yellow Light)"
+            DISPLAY "Hourly Rise Rate: ", rise_rate
+        ELSE IF water_level &lt; 7.0 THEN
+            DISPLAY "STATUS: PRE-EVACUATION (Orange Light)"
+        ELSE
+            SET critical_hours &lt;- critical_hours + 1
+            DISPLAY "STATUS: CRITICAL EVACUATION (Red Light)"
+        ENDIF
+
+        SET previous_level &lt;- water_level
+    ENDFOR
+
+    SET average_water_level &lt;- total_water_level / 12
+    DISPLAY peak_water_level, average_water_level, critical_hours
+END</code></pre>
+                <p><strong>What I did:</strong> I wrote a 12-hour monitoring loop algorithm that accumulates river sensor readings, tracks peak water level and critical-status hours, computes hourly rise rates, and triggers alert levels for downstream barangays.</p>
+                <p><strong>What I learned:</strong> Guarding the rise-rate calculation with <code>t &gt; 1</code> stops hour 1 from subtracting an uninitialized previous reading, and updating <code>previous_level</code> at the end of every cycle keeps each hourly change accurate.</p>
+            </article>
+
+            <article class="card">
+                <h3>CSPC Academic Standing &amp; Latin Honors Evaluator</h3>
+                <p class="artifact-meta">Computational Thinking Portfolio — Problem Set 2 | Pseudocode &amp; Trace Analysis | Skills: compound conditions, edge-case testing</p>
+                <pre><code>ALGORITHM AcademicStandingEvaluator
+BEGIN
+    INPUT student_name, gwa, total_credit_units, failing_count, has_violation
+
+    IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+        SET academic_standing &lt;- "DISQUALIFIED / NON-GRADUATING"
+    ELSE IF has_violation == TRUE THEN
+        SET academic_standing &lt;- "REGULAR GRADUATION"
+    ELSE IF gwa &gt;= 1.00 AND gwa &lt;= 1.20 THEN
+        SET academic_standing &lt;- "SUMMA CUM LAUDE"
+    ELSE IF gwa &gt;= 1.21 AND gwa &lt;= 1.45 THEN
+        SET academic_standing &lt;- "MAGNA CUM LAUDE"
+    ELSE IF gwa &gt;= 1.46 AND gwa &lt;= 1.75 THEN
+        SET academic_standing &lt;- "CUM LAUDE"
+    ELSE IF gwa &gt;= 1.76 AND gwa &lt;= 2.00 THEN
+        SET academic_standing &lt;- "ACADEMIC DISTINCTION"
+    ELSE
+        SET academic_standing &lt;- "REGULAR GRADUATION"
+    ENDIF
+
+    DISPLAY student_name, gwa, academic_standing
+END</code></pre>
+                <p><strong>What I did:</strong> I modeled the graduation and Latin Honors criteria into nested conditional checks and traced four edge-case student profiles (high GWA, disciplinary violation, failing major grade, and GWA above 3.00).</p>
+                <p><strong>What I learned:</strong> Evaluating disqualifying conditions (<code>failing_count &gt; 0</code> and <code>has_violation == TRUE</code>) before checking GWA brackets guarantees a student with a 1.10 GWA and one failing grade is caught before reaching Summa Cum Laude.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="systems-cli" class="project-group" aria-labelledby="systems-heading">
+        <h2 id="systems-heading">Systems &amp; CLI</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>Generational Hardware Breakdown &amp; VLSI Evolution</h3>
+                <p class="artifact-meta">Learning Task 1 — Part 1 | Hardware History Matrix | Skills: computer architecture, hardware classification</p>
+                <figure>
+                    <img
+                        src="assets/images/hardware-generations-diagram.png"
+                        alt="Five-row hardware generation diagram comparing First Generation vacuum tubes through Fifth Generation AI and machine learning alongside storage media and representative systems from ENIAC to Alan Turing"
+                        width="960"
+                        height="600"
+                    >
+                    <figcaption>Five computing hardware generations from vacuum tubes to microprocessors and AI systems.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I classified the primary switching technology, storage and I/O media, and representative systems from 1st to 5th generation computers, and wrote a short reflection on how Moore's Law and VLSI/ULSI reshaped personal computing.</p>
+                <p><strong>What I learned:</strong> Packing millions of transistors onto microchips via VLSI/ULSI did more than raise clock speeds—it made portable, power-efficient mobile devices practical for everyday software tasks without room-sized setups.</p>
+            </article>
+
+            <article class="card">
+                <h3>E-Portfolio Repository &amp; Git CLI Workflow</h3>
+                <p class="artifact-meta">Lab Setup &amp; Version Control | Command-Line Interface | Skills: shell navigation, Git branching, conventional commits</p>
+                <pre><code>mkdir cccs101-portfolio
+cd cccs101-portfolio
+git init -b main
+git add .
+git commit -m "feat: start e-portfolio from the lesson code"
+git status -s
+git log --oneline -5
+# Output:
+# 02b5682 fix: close stylesheet link tags and set active nav state per page
+# 4033e28 feat: customized hero section and overview on home page
+# 8f53b4d style: apply charcoal-plum and light-blue palette, and hero layout</code></pre>
+                <p><strong>What I did:</strong> I initialized a local Git repository from the terminal, organized lowercase project folders for HTML, CSS, and image assets, and tracked each design and bug-fix update with conventional commit messages.</p>
+                <p><strong>What I learned:</strong> Checking <code>git status -s</code> before committing catches file-naming mismatches early—such as an unclosed tag or a renamed image path—before changes are pushed to GitHub Pages.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="networking-security" class="project-group" aria-labelledby="net-heading">
+        <h2 id="net-heading">Networking &amp; Security</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>Campus LAN &amp; Segmented VLAN Topology</h3>
+                <p class="artifact-meta">Learning Task 1 — Scenario 4 Extension | Network Topology | Skills: VLAN segmentation, access control, backup isolation</p>
+                <figure>
+                    <img
+                        src="assets/images/campus-vlan-topology.png"
+                        alt="Network topology diagram showing a campus gateway router and firewall connected to a managed core switch trunking into three isolated subnets: VLAN 10 Student Lab, VLAN 20 Faculty and Staff, and VLAN 30 Backup and Servers"
+                        width="960"
+                        height="580"
+                    >
+                    <figcaption>Logical VLAN segmentation isolating student lab PCs, faculty workstations, and campus backup servers.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> Expanding on the campus IT scenario from Learning Task 1, I designed a segmented LAN diagram showing how a gateway firewall and managed 802.1Q switch separate student labs, faculty portals, and server backups.</p>
+                <p><strong>What I learned:</strong> Placing directory services and backup servers on an isolated VLAN with strict firewall ACL rules limits lateral movement if a shared student lab computer gets infected.</p>
+            </article>
+
+            <article class="card">
+                <h3>Account Security &amp; Phishing Verification Checklist</h3>
+                <p class="artifact-meta">CCCS 101 Security Practice | Cybersecurity Checklist | Skills: threat recognition, authentication hygiene, least privilege</p>
+                <figure>
+                    <ul class="artifact-list">
+                        <li>Verify the exact sender domain and HTTPS URL before entering school or GitHub credentials.</li>
+                        <li>Use unique passphrases stored in a password manager rather than reusing passwords across accounts.</li>
+                        <li>Enable multi-factor authentication (MFA) on GitHub, email, and learning portals.</li>
+                        <li>Inspect file extensions (for example <code>.pdf.exe</code>) before opening downloaded attachments.</li>
+                        <li>Keep personal data (home address, phone number, student ID) out of public Git repositories.</li>
+                    </ul>
+                    <figcaption>Five-step security checklist applied to student accounts and public web repositories.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I compiled a practical security checklist covering credential hygiene, phishing link verification, MFA enforcement, and privacy boundaries for student GitHub repositories.</p>
+                <p><strong>What I learned:</strong> Most real-world account compromises target human habits—like reused passwords or lookalike login URLs—so consistent MFA and domain checks block attacks before any malware runs.</p>
+            </article>
+        </div>
     </section>
 </main>
 
