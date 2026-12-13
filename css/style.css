@@ -267,6 +267,25 @@ body {
     text-align: center;
 }
 
+.portfolio-overview .card {
+    text-align: center;
+    align-items: center;
+}
+
+.portfolio-overview .card .btn {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    padding: 0.55rem 1.15rem;
+}
+
+.portfolio-overview .card .btn:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    text-decoration: none;
+}
+
 .project-group .card {
     justify-content: flex-start;
 }
