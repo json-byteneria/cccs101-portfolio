@@ -256,10 +256,15 @@ body {
     margin-bottom: 0.75rem;
 }
 
+.portfolio-overview > h2 {
+    text-align: center;
+}
+
 .section-lead {
     color: var(--color-muted);
     max-width: 66ch;
-    margin-bottom: 1.75rem;
+    margin: 0 auto 1.75rem;
+    text-align: center;
 }
 
 .project-group .card {
