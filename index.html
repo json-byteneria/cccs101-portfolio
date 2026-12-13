@@ -28,46 +28,63 @@
 </header>
 
 <main id="main-content" class="container">
-    <section class="hero-section" aria-labelledby="hero-heading">
-        <div class="hero-layout">
-            <div class="hero-intro">
-                <p class="hero-kicker">BSCS-1A · CCCS 101 E-Portfolio</p>
-                <h1 id="hero-heading">Hi, I'm Jason Breboneria.</h1>
-                <p class="subtitle">
-                    First-year Computer Science student learning to build clear, orderly work—usually at midnight with music playing in the background.
-                </p>
-                <p class="hero-copy">
-                    I am still early in my coding journey and tend to second-guess small details, yet I care deeply about keeping every file and layout neat. I put this e-portfolio together for my classmates and instructor to share my coursework artifacts, domain research, and reflections across the semester.
-                </p>
-                <div class="hero-actions">
-                    <a href="projects.html" class="btn-primary">Browse projects</a>
-                    <a href="about.html" class="btn-secondary">About me</a>
-                </div>
+    <section class="user-card-section" aria-labelledby="hero-heading">
+        <article class="user-card">
+            <img
+                src="assets/images/profile_picture.jpg"
+                alt="Portrait of Jason A. Breboneria wearing glasses"
+                width="768"
+                height="1024"
+                class="user-card-photo"
+            >
+            <h1 id="hero-heading">Greetings! Welcome to my humble E-Portfolio!</h1>
+            <p class="user-card-identity">Breboneria, Jason A. - Bachelor of Science in Computer Science - 1A</p>
+            <div class="user-card-actions">
+                <a href="about.html" class="card-btn-primary">Get to Know Me</a>
+                <a href="projects.html" class="card-btn-secondary">My Project Showcase</a>
             </div>
+        </article>
+    </section>
 
-            <aside class="hero-index" aria-label="Portfolio overview">
-                <h2 class="hero-index-title">Portfolio overview</h2>
-                <dl class="hero-meta-list">
-                    <div class="hero-meta-row">
-                        <dt>Student</dt>
-                        <dd>Jason Breboneria, BSCS-1A</dd>
-                    </div>
-                    <div class="hero-meta-row">
-                        <dt>Focus time</dt>
-                        <dd>Midnight sessions with music on</dd>
-                    </div>
-                    <div class="hero-meta-row">
-                        <dt>Approach</dt>
-                        <dd>Indecisive at first, organized by the end</dd>
-                    </div>
-                    <div class="hero-meta-row">
-                        <dt>Included here</dt>
-                        <dd>Artifacts, computing domains, and reflections</dd>
-                    </div>
-                </dl>
-            </aside>
+    <section class="portfolio-overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading" class="section-title">Inside This E-Portfolio</h2>
+        <p class="section-lead">
+            Put together for my BSCS-1A classmates and instructor—a neat home for the coursework, domain notes, and reflections I usually build late at night with music playing in the background.
+        </p>
+
+        <div class="cards-grid">
+            <article class="card">
+                <div>
+                    <h3>Projects &amp; Artifacts</h3>
+                    <p>Flowcharts, pseudocode algorithms, systems work, and networking exercises with notes on what I built and learned.</p>
+                </div>
+                <a href="projects.html" class="btn">Explore projects</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h3>Computing Domains</h3>
+                    <p>How computing supports applied fields, one emerging technology weighed by benefits and risks, and a local technology need.</p>
+                </div>
+                <a href="domains.html" class="btn">View domains</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h3>Reflections &amp; Contact</h3>
+                    <p>Honest reflections on digital citizenship and my growth in CCCS 101, plus ways for classmates and instructors to reach me.</p>
+                </div>
+                <a href="reflections.html" class="btn">Read reflections</a>
+            </article>
         </div>
     </section>
+
+    <aside class="quick-facts" aria-labelledby="site-notes-heading">
+        <h2 id="site-notes-heading">Working Style</h2>
+        <p>
+            I am still gaining experience and sometimes overthink small layout choices, so I keep this site plain, organized, and readable across both phones and desktop screens using semantic HTML5 and plain CSS.
+        </p>
+    </aside>
 </main>
 
 <footer class="site-footer">
