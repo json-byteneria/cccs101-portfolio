@@ -288,13 +288,15 @@ body {
     margin-bottom: 0;
 }
 
-.source-list {
+.source-list,
+.commitments-list {
     padding-left: 1.25rem;
     color: var(--color-muted);
     font-size: 0.95rem;
 }
 
-.source-list li + li {
+.source-list li + li,
+.commitments-list li + li {
     margin-top: 0.45rem;
 }
 
