@@ -581,7 +581,94 @@ thead th {
     color: var(--color-text);
 }
 
-/* 17. Mobile Viewport Media Query */
+/* 17. Contact Page: Flexbox Layout & Accessible Form Fields */
+.contact-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.contact-form-card {
+    flex: 1 1 58%;
+    justify-content: flex-start;
+}
+
+.contact-info {
+    flex: 1 1 42%;
+    justify-content: flex-start;
+}
+
+.contact-info a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 1px;
+}
+
+.btn-submit {
+    align-self: flex-start;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 18. Mobile Viewport Media Query */
 @media (max-width: 768px) {
     .site-header {
         flex-direction: column;
@@ -640,9 +727,15 @@ thead th {
     }
 
     .about-profile,
-    .about-grid {
+    .about-grid,
+    .contact-layout {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .contact-layout > .card,
+    .btn-submit {
+        width: 100%;
     }
 
     .about-photo {
@@ -651,20 +744,22 @@ thead th {
     }
 }
 
-/* 18. Respect the "reduce motion" setting of the operating system */
+/* 19. Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {
     .card,
     .nav-links a,
     .card-btn-primary,
     .card-btn-secondary,
-    .portfolio-overview .card .btn {
+    .portfolio-overview .card .btn,
+    .btn-submit {
         transition: none;
     }
 
     .card:hover,
     .card-btn-primary:hover,
     .card-btn-secondary:hover,
-    .portfolio-overview .card .btn:hover {
+    .portfolio-overview .card .btn:hover,
+    .btn-submit:hover {
         transform: none;
     }
 }
