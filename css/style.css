@@ -453,7 +453,81 @@ thead th {
     margin-top: 0.75rem;
 }
 
-/* 16. Mobile Viewport Media Query */
+/* 16. About Page: Flexbox Profile Layout, Info List, & Skills */
+.about-profile {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-photo {
+    width: 180px;
+    height: 240px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center 24%;
+    border-radius: var(--radius);
+    border: 2px solid var(--color-border);
+}
+
+.about-bio {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-bio h2,
+.about-grid h2,
+.card > h2 {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.about-bio p:last-child,
+.about-grid .card p:last-child {
+    margin-bottom: 0;
+}
+
+.about-grid {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-grid > .card {
+    flex: 1 1 50%;
+    justify-content: flex-start;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.info-row dt {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.1rem;
+}
+
+.info-row dd {
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.skills-list {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    color: var(--color-text);
+}
+
+/* 17. Mobile Viewport Media Query */
 @media (max-width: 768px) {
     .site-header {
         flex-direction: column;
@@ -509,9 +583,20 @@ thead th {
     .card {
         flex: 1 1 100%;
     }
+
+    .about-profile,
+    .about-grid {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-photo {
+        width: 150px;
+        height: 200px;
+    }
 }
 
-/* 17. Respect the "reduce motion" setting of the operating system */
+/* 18. Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {
     .card,
     .nav-links a,
