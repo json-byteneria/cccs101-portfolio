@@ -142,6 +142,7 @@ body {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .card-btn-primary {
@@ -153,6 +154,7 @@ body {
 .card-btn-primary:hover {
     background-color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
+    transform: translateY(-2px);
 }
 
 .card-btn-secondary {
@@ -165,6 +167,7 @@ body {
     background-color: var(--color-page);
     color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
+    transform: translateY(-2px);
 }
 
 /* Secondary page header block */
@@ -278,12 +281,14 @@ body {
     border: 1px solid var(--color-primary);
     border-radius: var(--radius);
     padding: 0.55rem 1.15rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .portfolio-overview .card .btn:hover {
     background-color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
     text-decoration: none;
+    transform: translateY(-2px);
 }
 
 .project-group .card {
@@ -509,11 +514,17 @@ thead th {
 /* 17. Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {
     .card,
-    .nav-links a {
+    .nav-links a,
+    .card-btn-primary,
+    .card-btn-secondary,
+    .portfolio-overview .card .btn {
         transition: none;
     }
 
-    .card:hover {
+    .card:hover,
+    .card-btn-primary:hover,
+    .card-btn-secondary:hover,
+    .portfolio-overview .card .btn:hover {
         transform: none;
     }
 }
