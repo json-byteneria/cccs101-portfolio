@@ -31,8 +31,94 @@
     <section class="hero-section" aria-labelledby="domains-heading">
         <p class="hero-kicker">BSCS-1A · Applied Computing</p>
         <h1 id="domains-heading">Computing Domains</h1>
-        <p class="subtitle">Applied fields, emerging technology analysis, and local technology needs — coming next.</p>
+        <p class="subtitle">
+            A look at applied computing fields, the trade-offs of emerging technologies, and practical tech solutions for our local community.
+        </p>
     </section>
+
+    <section id="applied-fields" class="project-group" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">Applied Computing in Other Fields</h2>
+        <div class="cards-grid">
+            <article class="card">
+                <h3>Agriculture: Precision Irrigation &amp; Crop Monitoring</h3>
+                <p class="artifact-meta">Field 1 | Agricultural computing</p>
+                <p><strong>What computing does:</strong> Field sensors measure soil moisture, temperature, and rainfall, sending readings to a dashboard that helps farmers decide when to irrigate or apply fertilizer instead of guessing.</p>
+                <p><strong>Why it matters here:</strong> Rice and vegetable growers in Camarines Sur deal with unpredictable dry spells and strong typhoons, so timely soil and weather data cuts wasted water and helps protect harvests.</p>
+            </article>
+
+            <article class="card">
+                <h3>Healthcare: Rural Clinic Records &amp; Teleconsultation</h3>
+                <p class="artifact-meta">Field 2 | Health informatics</p>
+                <p><strong>What computing does:</strong> Clinic information systems organize patient visit histories, immunization schedules, and medicine inventories in searchable databases, while video links let rural health units consult hospital specialists.</p>
+                <p><strong>Why it matters here:</strong> Families in outlying barangays around Nabua spend less time repeating paper forms or traveling far for follow-ups, and health workers can spot seasonal illness trends earlier.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="emerging-tech" class="project-group" aria-labelledby="emerging-heading">
+        <h2 id="emerging-heading">Emerging Technology: Internet of Things (IoT) Sensor Networks</h2>
+        <p class="section-lead-left">
+            The Internet of Things (IoT) connects physical devices—such as water-level gauges, rain sensors, and weather stations—to the internet so they can collect and send live measurements automatically. Instead of waiting for someone to inspect a gauge by hand, a small microcontroller samples the environment on a schedule and sends packets over cellular or low-power radio links to a central server. Software on the server checks each incoming reading against safety thresholds and alerts operators or residents within seconds when values spike. Because these sensors run continuously in the field, communities gain real-time visibility into conditions that used to be checked only a few times a day.
+        </p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="iot-table-caption">
+            <table>
+                <caption id="iot-table-caption">Benefits and risks of IoT environmental sensor networks</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Aspect</th>
+                        <th scope="col">Example</th>
+                        <th scope="col">How to manage it responsibly</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Benefit</th>
+                        <td>Continuous flood and rainfall telemetry warns downstream barangays minutes after water levels begin rising, even late at night.</td>
+                        <td>Pair automated threshold alerts with regular sensor calibration so readings stay accurate during storms.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Risk</th>
+                        <td>Unsecured sensor nodes or default admin passwords can allow attackers to spoof false readings or knock monitoring stations offline.</td>
+                        <td>Change default credentials, encrypt data in transit, and isolate sensor networks from administrative servers.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="local-needs" class="project-group" aria-labelledby="local-need-heading">
+        <h2 id="local-need-heading">Local Technology Need: Barangay Document Request Queue</h2>
+        <article class="card local-need-card">
+            <div class="local-need-item">
+                <h3>The need</h3>
+                <p>Residents requesting barangay clearances, residency certificates, or permit endorsements often wait in long lines or make repeated trips without knowing whether their paperwork is ready for pickup.</p>
+            </div>
+            <div class="local-need-item">
+                <h3>Who is affected</h3>
+                <p>Working residents, senior citizens, students preparing scholarship requirements, and barangay staff who sort paper logbooks manually and answer status inquiries throughout the day.</p>
+            </div>
+            <div class="local-need-item">
+                <h3>A computing solution</h3>
+                <p>A lightweight local request-tracking system that gives each applicant a reference ticket, updates the document's status across intake, verification, and signing, and sends a pickup notice or displays queue numbers on a lobby screen.</p>
+            </div>
+            <div class="local-need-item">
+                <h3>A risk to manage</h3>
+                <p>Storing resident names and contact numbers introduces a data privacy risk if records are left unprotected, and residents without smartphones still need a printed paper stub so nobody is excluded.</p>
+            </div>
+        </article>
+    </section>
+
+    <aside class="quick-facts" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ul class="source-list">
+            <li><a href="https://www.da.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Agriculture (Philippines)</a></li>
+            <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health (Philippines)</a></li>
+            <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA — Weather and Flood Information</a></li>
+            <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission — Data Privacy Act</a></li>
+            <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
+        </ul>
+    </aside>
 </main>
 
 <footer class="site-footer">

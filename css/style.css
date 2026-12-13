@@ -270,6 +270,44 @@ body {
     text-align: center;
 }
 
+.section-lead-left {
+    color: var(--color-muted);
+    max-width: 72ch;
+    margin-bottom: 1.5rem;
+}
+
+.local-need-card {
+    gap: 1.25rem;
+}
+
+.local-need-item h3 {
+    margin-bottom: 0.35rem;
+}
+
+.local-need-item p {
+    margin-bottom: 0;
+}
+
+.source-list {
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.source-list li + li {
+    margin-top: 0.45rem;
+}
+
+.source-list a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.source-list a:hover {
+    text-decoration: underline;
+}
+
 .portfolio-overview .card {
     text-align: center;
     align-items: center;
